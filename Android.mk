@@ -15,6 +15,7 @@ LOCAL_CPP_EXTENSION := .cc
 
 LOCAL_MOJOM_FILES := \
 	mojo/common/common_custom_types.mojom \
+	mojo/common/string16.mojom \
 	mojo/public/interfaces/bindings/interface_control_messages.mojom \
 	mojo/public/interfaces/bindings/pipe_control_messages.mojom \
 
@@ -78,6 +79,7 @@ LOCAL_SRC_FILES := \
 	mojo/android/system/base_run_loop.cc \
 	mojo/android/system/core_impl.cc \
 	mojo/edk/embedder/embedder.cc \
+	mojo/common/common_custom_types_struct_traits.cc \
 	mojo/edk/embedder/entrypoints.cc \
 	mojo/edk/embedder/platform_channel_pair.cc \
 	mojo/edk/embedder/platform_channel_pair_posix.cc \
@@ -85,6 +87,7 @@ LOCAL_SRC_FILES := \
 	mojo/edk/embedder/platform_handle.cc \
 	mojo/edk/embedder/platform_handle_utils_posix.cc \
 	mojo/edk/embedder/platform_shared_buffer.cc \
+	mojo/edk/embedder/test_embedder.cc \
 	mojo/edk/system/awakable_list.cc \
 	mojo/edk/system/broker_host_posix.cc \
 	mojo/edk/system/broker_posix.cc \
@@ -111,7 +114,6 @@ LOCAL_SRC_FILES := \
 	mojo/edk/system/ports/port.cc \
 	mojo/edk/system/ports/port_ref.cc \
 	mojo/edk/system/ports_message.cc \
-	mojo/edk/system/remote_message_pipe_bootstrap.cc \
 	mojo/edk/system/request_context.cc \
 	mojo/edk/system/shared_buffer_dispatcher.cc \
 	mojo/edk/system/wait_set_dispatcher.cc \
@@ -152,6 +154,8 @@ LOCAL_SRC_FILES := \
 	mojo/public/cpp/bindings/lib/validation_context.cc \
 	mojo/public/cpp/bindings/lib/validation_errors.cc \
 	mojo/public/cpp/bindings/lib/validation_util.cc \
+	mojo/public/cpp/system/buffer.cc \
+	mojo/public/cpp/system/platform_handle.cc \
 	mojo/public/cpp/system/watcher.cc \
 
 LOCAL_CFLAGS := \
