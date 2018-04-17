@@ -201,12 +201,12 @@ public interface Interface extends ConnectionErrorHandler, Closeable {
                         new Callback1<RunResponseMessageParams>() {
                             @Override
                             public void call(RunResponseMessageParams response) {
-                                 if (response.output != null
+                                if (response.output != null
                                         && response.output.which()
                                                 == RunOutput.Tag.QueryVersionResult) {
                                     mVersion = response.output.getQueryVersionResult().version;
                                 }
-                               try {
+                                try {
                                     callback.call(mVersion);
                                 } catch (RuntimeException e) {
                                     // TODO(lhchavez): Remove this hack. See b/28986534 for details.

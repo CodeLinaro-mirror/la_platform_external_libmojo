@@ -43,3 +43,4 @@ struct PeerAssociatedEndpointClosedEvent {
   uint32 id;
   DisconnectReason? disconnect_reason;
 };
+

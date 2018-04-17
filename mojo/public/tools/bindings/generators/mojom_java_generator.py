@@ -23,7 +23,6 @@ from mojom.generate.template_expander import UseJinja
 sys.path.append(os.path.join(os.path.dirname(__file__), os.pardir,
                              os.pardir, os.pardir, os.pardir, os.pardir,
                              'build', 'android', 'gyp'))
-
 from util import build_utils
 
 
