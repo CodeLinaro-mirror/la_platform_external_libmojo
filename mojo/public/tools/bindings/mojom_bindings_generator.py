@@ -7,7 +7,7 @@
 
 
 import argparse
-import importlib
+import imp
 import json
 import os
 import pprint
@@ -43,9 +43,9 @@ from mojom.parse.parser import Parse
 
 
 _BUILTIN_GENERATORS = {
-  "c++": "mojom_cpp_generator",
-  "javascript": "mojom_js_generator",
-  "java": "mojom_java_generator",
+  "c++": "mojom_cpp_generator.py",
+  "javascript": "mojom_js_generator.py",
+  "java": "mojom_java_generator.py",
 }
 
 
@@ -57,11 +57,14 @@ def LoadGenerators(generators_string):
   generators = {}
   for generator_name in [s.strip() for s in generators_string.split(",")]:
     language = generator_name.lower()
-    if language not in _BUILTIN_GENERATORS:
+    if language in _BUILTIN_GENERATORS:
+      generator_name = os.path.join(script_dir, "generators",
+                                    _BUILTIN_GENERATORS[language])
+    else:
       print "Unknown generator name %s" % generator_name
       sys.exit(1)
-    generator_module = importlib.import_module(
-        "generators.%s" % _BUILTIN_GENERATORS[language])
+    generator_module = imp.load_source(os.path.basename(generator_name)[:-3],
+                                       generator_name)
     generators[language] = generator_module
   return generators
 
@@ -164,6 +167,7 @@ class MojomProcessor(object):
             variant=args.variant, bytecode_path=args.bytecode_path,
             for_blink=args.for_blink,
             use_once_callback=args.use_once_callback,
+            use_new_js_bindings=args.use_new_js_bindings,
             export_attribute=args.export_attribute,
             export_header=args.export_header,
             generate_non_variant_code=args.generate_non_variant_code)
@@ -294,6 +298,10 @@ def main():
   generate_parser.add_argument(
       "--use_once_callback", action="store_true",
       help="Use base::OnceCallback instead of base::RepeatingCallback.")
+  generate_parser.add_argument(
+      "--use_new_js_bindings", action="store_true",
+      help="Use the new module loading approach and the core API exposed by "
+      "Web IDL. This option only affects the JavaScript bindings.")
   generate_parser.add_argument(
       "--export_attribute", type=str, default="",
       help="Optional attribute to specify on class declaration to export it "
