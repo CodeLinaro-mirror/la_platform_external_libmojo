@@ -230,6 +230,8 @@ genrule {
     ],
 }
 
+// TODO(hidehiko): Remove JNI for ContextUtils, after cleaning up the
+// depended code.
 genrule {
     name: "libmojo_jni_headers",
     cmd: "$(location soong/jni_generator_helper.sh)" +
@@ -405,14 +407,9 @@ java_library {
 
     srcs: [
         ":libmojo_mojom_java_srcs",
-        "base/android/java/src/org/chromium/base/BuildInfo.java",
-        "base/android/java/src/org/chromium/base/ContextUtils.java",
-        "base/android/java/src/org/chromium/base/Log.java",
-        "base/android/java/src/org/chromium/base/PackageUtils.java",
-        "base/android/java/src/org/chromium/base/VisibleForTesting.java",
+        "base/android/java/src/**/*.java",
         "mojo/android/system/src/**/*.java",
         "mojo/public/java/system/src/**/*.java",
         "mojo/public/java/bindings/src/**/*.java",
-        "base/android/java/src/org/chromium/base/annotations/**/*.java",
     ],
 }

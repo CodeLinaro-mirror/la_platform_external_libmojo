@@ -84,7 +84,7 @@ void JavaRef<jobject>::ResetGlobalRef() {
 
 jobject JavaRef<jobject>::ReleaseInternal() {
   jobject obj = obj_;
-  obj_ = NULL;
+  obj_ = nullptr;
   return obj;
 }
 
